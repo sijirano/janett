@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>janett</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-layout">
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h1 class="sidebar-logo">janett</h1>
+    <p class="sidebar-tagline">SUBTITLE TRANSLATOR</p>
+  </div>
+
+  <div class="sidebar-file-section">
+    <div id="sidebarFileInfo" class="drop-zone" style="min-height: auto; padding: 16px; margin-bottom: 16px;">
+      <div class="drop-icon" id="sidebarIcon">📄</div>
+      <div class="drop-primary" id="sidebarPrimary">No file loaded</div>
+      <div class="drop-secondary" id="sidebarSecondary">Upload a subtitle file</div>
+    </div>
+  </div>
+
+  <div class="sidebar-status-section">
+    <div id="errorBanner" class="sidebar-alert error" role="alert" aria-live="assertive" style="display: none;">
+      <span class="err-icon">✕</span>
+      <span id="errorText"></span>
+    </div>
+    <div id="progressArea" aria-live="polite" style="display: none;">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill"></div>
+      </div>
+      <div id="progressText">Connecting…</div>
+    </div>
+  </div>
+
+    <div class="sidebar-settings">
+      <div class="settings-content" id="settingsContent">
+
+        <div class="field-group" id="apiKeyRow">
+          <label class="api-label" for="apiKey">KEY</label>
+          <input type="password" id="apiKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="field-group" id="localUrlRow">
+          <label class="api-label" for="localUrl">ENDPOINT</label>
+          <input type="text" id="localUrl" value="http://localhost:1234/v1" placeholder="http://localhost:1234/v1" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="field-group">
+          <label class="api-label" for="modelInput">MODEL</label>
+          <input type="text" id="modelInput" value="" placeholder="model name" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="field-group">
+          <label class="api-label" for="instructionsTextarea">INSTRUCTIONS</label>
+          <textarea id="instructionsTextarea" class="instructions-textarea" style="min-height: 120px; font-size: 12px;" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="editor-container">
+    <!-- Left Pane: Original -->
+    <div class="editor-pane">
+      <div class="pane-header">
+        <span class="result-title">original</span>
+        <button id="translateBtn" disabled>translate ✦</button>
+      </div>
+      <div id="originalTableContainer" class="editor-table-container">
+        <div id="originalSpacer" class="table-spacer"></div>
+        <table id="originalTable" class="virtual-table">
+          <thead>
+            <tr>
+              <th class="col-check"><input type="checkbox" id="selectAllOriginal"></th>
+              <th class="col-no">Id</th>
+              <th class="col-start">Start</th>
+              <th class="col-end">End</th>
+              <th class="col-speaker">Speaker</th>
+              <th class="col-text">Dialogue Line</th>
+            </tr>
+          </thead>
+          <tbody id="originalTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right Pane: Translated -->
+    <div class="editor-pane">
+      <div class="pane-header">
+        <span class="result-title">translated</span>
+        <div class="result-actions">
+          <button id="downloadBtn" disabled>download ↓</button>
+        </div>
+      </div>
+      <div id="translatedTableContainer" class="editor-table-container">
+        <div id="translatedSpacer" class="table-spacer"></div>
+        <table id="translatedTable" class="virtual-table">
+          <thead>
+            <tr>
+              <th class="col-no">Id</th>
+              <th class="col-start">Start</th>
+              <th class="col-end">End</th>
+              <th class="col-speaker">Speaker</th>
+              <th class="col-text">Dialogue Line</th>
+            </tr>
+          </thead>
+          <tbody id="translatedTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultArea"></div>
+</div>
+
+<!-- Hidden original input for file triggering -->
+<input type="file" id="subtitleInput" accept=".srt,.vtt,.ass" style="display: none;" />
+<script src="script.js"></script>
+</body>
+</html>
